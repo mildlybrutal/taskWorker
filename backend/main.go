@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"log"
 
 	amqp "github.com/rabbitmq/amqp091-go"
 )
@@ -13,7 +14,7 @@ func main() {
 
 	conn, err := amqp.Dial("amqp://guest:guest@localhost:5672/")
 	if err != nil {
-		fmt.Println("Failed to connect to rabbitmq")
+		log.Fatalf("Failed to connect to rabbitmq: %v", err)
 	}
 
 	defer conn.Close()

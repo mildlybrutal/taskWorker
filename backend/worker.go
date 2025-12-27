@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"log"
+	"os"
 	"time"
 
 	amqp "github.com/rabbitmq/amqp091-go"
@@ -25,7 +26,14 @@ func worker(ch *amqp.Channel, queueName string) {
 	go func() {
 		for d := range msgs {
 			fmt.Printf("Recieved: %s\n", d.Body)
+
+			//Error simulation
+			if string(d.Body) == "poison pill" {
+				fmt.Println("!!! CRITICAL ERROR: Encountered poison pill. Crashing worker...")
+				os.Exit(1) // Simulate a hard crash
+			}
 			//heavy work simulation
+
 			dotCount := 2
 			time.Sleep(time.Duration(dotCount) * time.Second)
 			log.Printf("Done with %s", d.Body)

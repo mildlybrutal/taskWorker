@@ -14,7 +14,13 @@ func produceMessages(ch *amqp.Channel, queueName string) {
 	defer cancel()
 
 	for i := 1; i <= 10; i++ {
+
 		body := fmt.Sprintf("Processing data #%d", i)
+
+		if i == 3 {
+			body = "poison pill"
+		}
+
 		err := ch.PublishWithContext(ctx, "", queueName, false, false, amqp.Publishing{
 			DeliveryMode: amqp.Persistent,
 			ContentType:  "text/plain",
